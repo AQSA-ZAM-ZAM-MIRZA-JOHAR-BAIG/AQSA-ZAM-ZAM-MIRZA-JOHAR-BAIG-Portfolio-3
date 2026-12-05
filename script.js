@@ -84,43 +84,6 @@ document.querySelectorAll('.timeline-item').forEach(item => {
   timelineObserver.observe(item);
 });
 
-/* ── Animated Number Counter ── */
-function animateCounter(el, target, suffix = '') {
-  let start = 0;
-  const duration = 1800;
-  const step = (timestamp) => {
-    if (!start) start = timestamp;
-    const progress = Math.min((timestamp - start) / duration, 1);
-    const ease = 1 - Math.pow(1 - progress, 3); // ease-out cubic
-    const current = Math.floor(ease * target);
-    el.textContent = current;
-    if (progress < 1) {
-      requestAnimationFrame(step);
-    } else {
-      el.textContent = target;
-    }
-  };
-  requestAnimationFrame(step);
-}
-
-const counterObserver = new IntersectionObserver(
-  (entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        const el = entry.target;
-        const target = parseInt(el.dataset.target, 10);
-        animateCounter(el, target);
-        counterObserver.unobserve(el);
-      }
-    });
-  },
-  { threshold: 0.5 }
-);
-
-document.querySelectorAll('.stat-number').forEach(el => {
-  counterObserver.observe(el);
-});
-
 /* ── Skill Bar Animation ── */
 const skillObserver = new IntersectionObserver(
   (entries) => {
